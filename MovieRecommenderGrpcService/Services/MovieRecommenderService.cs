@@ -30,10 +30,25 @@ namespace MovieRecommenderGrpcService.Services
             var prediction = _predictionEngine.Predict(input);
             var score = float.IsNaN(prediction.Score) ? 0 :
             prediction.Score;
+            string textExplicativ;
+            if (score >= 4.0f)
+            {
+                textExplicativ = "Highly recommended";
+            }
+            else if (score >= 3.0f)
+            {
+                textExplicativ = "Neutral";
+            }
+            else
+            {
+                textExplicativ = "Not recommended";
+            }
+
             var reply = new RecommendationReply
             {
                 Score = score,
-                Recommended = score >= 3.5f
+                Recommended = score >= 3.5f,
+                Message = textExplicativ
             };
             return Task.FromResult(reply);
         }

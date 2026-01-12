@@ -18,19 +18,17 @@ recomandarea</button>
 </form>
 @if (ViewBag.Score != null)
 {
-<hr />
-<h4>Rezultat:</h4>
-<p>User: <strong>@ViewBag.UserId</strong></p>
-<p>Movie: <strong>@ViewBag.MovieId</strong></p>
-<p>Score ML.NET: <strong>@ViewBag.Score</strong></p>
-@if (ViewBag.Recommended == true)
-    {
-        <p style="color:green"><strong>Recomandare: Vizionarea filmului este recomandată
-                (score &gt;= 3.5).</strong></p>
-    }
-    else
-    {
-        <p style="color:red"><strong>Recomandare: Vizionarea filmului NU este
-                recomandată (score &lt; 3.5).</strong></p>
-    }
-    }
+    <hr />
+    <h4>Rezultat:</h4>
+    <p>User: <strong>@ViewBag.UserId</strong></p>
+    <p>Movie: <strong>@ViewBag.MovieId</strong></p>
+    <p>Score: <strong>@ViewBag.Score</strong></p>
+
+    <p>
+        Verdict:
+        <span style="font-weight:bold; color: @(ViewBag.Message == "Highly recommended" ? "green" : ViewBag.Message == "Neutral" ? "orange" : "red")">
+            @ViewBag.Message
+        </span>
+    </p>
+}
+
