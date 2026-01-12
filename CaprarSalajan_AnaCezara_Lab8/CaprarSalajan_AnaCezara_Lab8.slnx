@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../MovieRecommenderGrpcService/MovieRecommenderGrpcService.csproj" Id="26cdcd04-c844-4ec9-8e69-4ec3c925051f" />
+  <Project Path="CaprarSalajan_AnaCezara_Lab8.csproj" />
+</Solution>
